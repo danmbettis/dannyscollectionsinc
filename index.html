@@ -5,91 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Contact Danny’s Collections Inc. in Ridgeland, Mississippi about boutique, consignment, or vendor space inquiries, and pay for confirmed arrangements through Stripe Checkout.">
   <title>Danny’s Collections Inc. | Ridgeland, Mississippi</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ivory: #f5eee3;
-      --paper: #fffaf1;
-      --ink: #3a2a21;
-      --muted: #65554a;
-      --wine: #531e2d;
-      --wine-dark: #391422;
-      --sand: #e9d7bd;
-      --line: #d2bca2;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 1rem; }
-    body { margin: 0; background: var(--ivory); color: var(--ink); font: 1rem/1.65 Arial, Helvetica, sans-serif; }
-    a { color: var(--wine); text-underline-offset: .18em; }
-    a:focus-visible { outline: 3px solid #2e6190; outline-offset: 4px; }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.13; }
-    h2 { font-size: clamp(2rem, 4.5vw, 3.35rem); letter-spacing: -.045em; }
-    h3 { font-size: 1.6rem; }
-    p + p { margin-top: .75rem; }
-    .wrap { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
-    .site-header { background: var(--paper); }
-    .site-nav, .nav-links, .actions { display: flex; align-items: center; flex-wrap: wrap; }
-    .site-nav { justify-content: space-between; gap: .55rem 1.5rem; padding-block: .85rem; }
-    .brand { font: 700 1.12rem/1.2 Georgia, "Times New Roman", serif; color: var(--ink); text-decoration: none; }
-    .nav-links, .actions { gap: .65rem 1rem; }
-    .nav-links a { font-size: .93rem; }
-    .hero { background: var(--wine-dark); color: var(--paper); padding-block: clamp(2rem, 6vw, 4.5rem); }
-    .masthead {
-      border: 1px solid #b28d71;
-      padding: clamp(1.4rem, 6vw, 4.1rem);
-      position: relative;
-      text-align: center;
-    }
-    .masthead::before {
-      content: "";
-      position: absolute;
-      inset: .4rem;
-      border: 1px solid #77554c;
-      pointer-events: none;
-    }
-    .masthead h1 { margin: .55rem 0 .7rem; font-size: clamp(2.65rem, 8vw, 6.4rem); letter-spacing: -.06em; }
-    .location { color: #f1d1ad; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
-    .lead { margin-inline: auto; max-width: 35ch; font-size: clamp(1.04rem, 2.15vw, 1.25rem); }
-    .hero .actions { justify-content: center; margin-top: 1.2rem; }
-    .hero a { color: var(--paper); }
-    .hero a:focus-visible, .footer a:focus-visible { outline-color: #ffdeac; }
-    .button { display: inline-block; background: var(--wine); border: 1px solid transparent; color: var(--paper); padding: .65rem .95rem; font-weight: 700; text-decoration: none; }
-    .button:hover { background: var(--wine-dark); }
-    .hero .button { background: var(--sand); color: var(--wine-dark); }
-    .hero .button:hover { background: var(--paper); }
-    .section { padding-block: clamp(2.4rem, 6vw, 4.5rem); }
-    .intro { color: var(--muted); max-width: 55ch; margin-top: .65rem; }
-    .offer-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; border: 1px solid var(--line); background: var(--paper); }
-    .offer-list article { padding: clamp(1.15rem, 3.5vw, 1.75rem); }
-    .offer-list article + article { border-left: 1px solid var(--line); }
-    .offer-list p { margin-block: .65rem .8rem; }
-    .offer-list a { font-weight: 700; }
-    .process { background: var(--sand); border-block: 1px solid var(--line); }
-    .process-grid { display: grid; grid-template-columns: minmax(13rem, .85fr) minmax(0, 1.15fr); gap: clamp(1.25rem, 4vw, 4rem); }
-    .step-list { margin: 0; padding-left: 1.5rem; }
-    .step-list li + li { margin-top: .55rem; }
-    .step-list li::marker { color: var(--wine); font-weight: 700; }
-    .payment { background: var(--paper); }
-    .payment-panel { max-width: 43rem; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid var(--line); border-left: 4px solid var(--wine); }
-    .payment-label { display: inline-block; margin-bottom: .75rem; padding: .17rem .6rem; background: var(--sand); color: var(--wine-dark); font-size: .86rem; font-weight: 700; }
-    .payment-panel p:not(.payment-label) { margin-top: .75rem; }
-    .payment-panel .actions { margin-top: 1rem; }
-    .policies { border-top: 1px solid var(--line); }
-    .policy-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; margin-top: 1.25rem; }
-    .policy-list article { border-top: 1px solid var(--line); padding-top: .8rem; }
-    .policy-list h3 { margin-bottom: .5rem; }
-    .contact { background: var(--paper); border-top: 1px solid var(--line); }
-    .contact p { margin-top: .75rem; }
-    .contact a { overflow-wrap: anywhere; }
-    .contact .actions { margin-top: .85rem; }
-    .footer { padding-block: 1.2rem; background: var(--wine-dark); color: var(--paper); font-size: .91rem; }
-    .footer a { color: var(--sand); }
-    @media (max-width: 45rem) {
-      .offer-list, .process-grid, .policy-list { grid-template-columns: 1fr; }
-      .offer-list article + article { border-left: 0; border-top: 1px solid var(--line); }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="site-header">
@@ -162,8 +78,9 @@
         <p>Stripe hosts checkout and collects your card information on its website. Payment alone does not confirm item availability, a pickup time, or a vendor reservation.</p>
         <div class="actions">
           <a class="button" href="https://buy.stripe.com/7sY8wP8sicAV4VTel75EY02">Continue to Stripe Checkout</a>
-          <a href="#refunds">Refund and cancellation terms</a>
-          <a href="#contact">Get payment help</a>
+          <a href="terms.html#returns">Refund and cancellation terms</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="support.html">Get payment help</a>
         </div>
       </div>
     </div>
@@ -189,7 +106,7 @@
       <article id="privacy">
         <h3>Privacy</h3>
         <p>We use the contact and inquiry details you email us to answer questions and coordinate confirmed arrangements. We use transaction details from Stripe to reconcile payments and resolve billing requests. This website does not collect card numbers. See the <a href="https://stripe.com/privacy">Stripe Privacy Policy</a> for how Stripe handles information at checkout.</p>
-        <p>For questions about your information, email <a href="mailto:admin@dannyscollectionsinc.com">admin@dannyscollectionsinc.com</a>.</p>
+        <p><a href="privacy.html">Read our full Privacy Policy</a>.</p>
       </article>
     </div>
   </section>
@@ -199,11 +116,12 @@
       <h2>Contact Danny’s Collections Inc.</h2>
       <p>Ridgeland, Mississippi</p>
       <p><a href="mailto:admin@dannyscollectionsinc.com">admin@dannyscollectionsinc.com</a></p>
+      <p><a href="support.html">Visit Customer Support</a></p>
     </div>
   </section>
 </main>
 <footer class="footer">
-  <div class="wrap">&copy; Danny’s Collections Inc. <a href="#policies">Customer policies</a> · <a href="#home">Back to top</a></div>
+  <div class="wrap">&copy; Danny’s Collections Inc. · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms of Service</a></div>
 </footer>
 </body>
 </html>
