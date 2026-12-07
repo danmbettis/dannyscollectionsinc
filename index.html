@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ask Danny’s Collections Inc. in Ridgeland, Mississippi about boutique availability, consignment, and vendor space.">
+  <meta name="description" content="Contact Danny’s Collections Inc. in Ridgeland, Mississippi about boutique, consignment, or vendor space inquiries, and pay for confirmed arrangements through Stripe Checkout.">
   <title>Danny’s Collections Inc. | Ridgeland, Mississippi</title>
   <style>
     :root {
@@ -70,14 +70,23 @@
     .step-list { margin: 0; padding-left: 1.5rem; }
     .step-list li + li { margin-top: .55rem; }
     .step-list li::marker { color: var(--wine); font-weight: 700; }
-    .contact { background: var(--paper); }
+    .payment { background: var(--paper); }
+    .payment-panel { max-width: 43rem; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid var(--line); border-left: 4px solid var(--wine); }
+    .payment-label { display: inline-block; margin-bottom: .75rem; padding: .17rem .6rem; background: var(--sand); color: var(--wine-dark); font-size: .86rem; font-weight: 700; }
+    .payment-panel p:not(.payment-label) { margin-top: .75rem; }
+    .payment-panel .actions { margin-top: 1rem; }
+    .policies { border-top: 1px solid var(--line); }
+    .policy-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; margin-top: 1.25rem; }
+    .policy-list article { border-top: 1px solid var(--line); padding-top: .8rem; }
+    .policy-list h3 { margin-bottom: .5rem; }
+    .contact { background: var(--paper); border-top: 1px solid var(--line); }
     .contact p { margin-top: .75rem; }
     .contact a { overflow-wrap: anywhere; }
     .contact .actions { margin-top: .85rem; }
     .footer { padding-block: 1.2rem; background: var(--wine-dark); color: var(--paper); font-size: .91rem; }
     .footer a { color: var(--sand); }
     @media (max-width: 45rem) {
-      .offer-list, .process-grid { grid-template-columns: 1fr; }
+      .offer-list, .process-grid, .policy-list { grid-template-columns: 1fr; }
       .offer-list article + article { border-left: 0; border-top: 1px solid var(--line); }
     }
   </style>
@@ -89,6 +98,8 @@
     <div class="nav-links">
       <a href="#inquiries">Boutique &amp; vendor inquiries</a>
       <a href="#process">How to inquire</a>
+      <a href="#payments">Payments</a>
+      <a href="#policies">Policies</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
@@ -136,9 +147,50 @@
       </div>
       <ol class="step-list">
         <li>Choose boutique, consignment, or vendor space and describe what you’re looking for.</li>
-        <li>Confirm availability and any applicable terms by email before making arrangements.</li>
+        <li>Confirm availability, the total in U.S. dollars, and the applicable terms in writing before you pay.</li>
         <li>Confirm the location and timing before traveling, dropping off items, or picking up a purchase.</li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section payment" id="payments">
+    <div class="wrap">
+      <div class="payment-panel">
+        <p class="payment-label">Payments via Stripe Checkout</p>
+        <h2>Pay for a confirmed arrangement</h2>
+        <p>Use this link after Danny’s Collections Inc. has confirmed what you’re paying for and the total in U.S. dollars (USD). Compare the service or reference and amount shown at checkout with your written confirmation. If anything differs, contact us before submitting.</p>
+        <p>Stripe hosts checkout and collects your card information on its website. Payment alone does not confirm item availability, a pickup time, or a vendor reservation.</p>
+        <div class="actions">
+          <a class="button" href="https://buy.stripe.com/7sY8wP8sicAV4VTel75EY02">Continue to Stripe Checkout</a>
+          <a href="#refunds">Refund and cancellation terms</a>
+          <a href="#contact">Get payment help</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap policies" id="policies">
+    <h2>Customer policies</h2>
+    <p class="intro">Review the details for your arrangement before paying. If a term is missing or unclear, ask us to confirm it in writing.</p>
+    <div class="policy-list">
+      <article id="delivery">
+        <h3>Order, pickup, and service arrangements</h3>
+        <p>We confirm the item, service, or reservation, the total in USD, and the timing before payment. If pickup applies, we confirm the location and time. If delivery is offered, we confirm the method, fees, destination, and estimated timing before payment. Consignment and vendor space terms are confirmed separately in writing.</p>
+      </article>
+      <article id="refunds">
+        <h3>Returns, cancellations, and refunds</h3>
+        <p>To request a return, cancellation, or refund, email us with your name, a description of the arrangement, and the payment reference. Return eligibility and cancellation terms depend on the written agreement and applicable law. Ask about the return window and any conditions before paying for an item.</p>
+        <p>If we cancel or cannot fulfill the agreed arrangement, we refund the amount paid for the unfulfilled portion. Approved Stripe refunds go back to the original payment method. Your bank or payment provider determines when the credit appears.</p>
+      </article>
+      <article id="billing">
+        <h3>Billing questions</h3>
+        <p>For a receipt, a duplicate charge, or an amount that differs from your quote, email <a href="mailto:admin@dannyscollectionsinc.com">admin@dannyscollectionsinc.com</a> with the payment date, amount, and reference number. Keep card and bank details out of email.</p>
+      </article>
+      <article id="privacy">
+        <h3>Privacy</h3>
+        <p>We use the contact and inquiry details you email us to answer questions and coordinate confirmed arrangements. We use transaction details from Stripe to reconcile payments and resolve billing requests. This website does not collect card numbers. See the <a href="https://stripe.com/privacy">Stripe Privacy Policy</a> for how Stripe handles information at checkout.</p>
+        <p>For questions about your information, email <a href="mailto:admin@dannyscollectionsinc.com">admin@dannyscollectionsinc.com</a>.</p>
+      </article>
     </div>
   </section>
 
@@ -151,7 +203,7 @@
   </section>
 </main>
 <footer class="footer">
-  <div class="wrap">&copy; Danny’s Collections Inc. <a href="#home">Back to top</a></div>
+  <div class="wrap">&copy; Danny’s Collections Inc. <a href="#policies">Customer policies</a> · <a href="#home">Back to top</a></div>
 </footer>
 </body>
 </html>
